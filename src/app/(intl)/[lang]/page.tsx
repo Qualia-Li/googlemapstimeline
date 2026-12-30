@@ -85,7 +85,9 @@ export default async function LocaleHome({
         <h1 className="text-3xl font-bold mb-3">{p.h1}</h1>
         <p className="text-muted-foreground max-w-3xl mb-2">{p.intro}</p>
 
-        <TimelineVisualizer t={p.ui} locale={lang} intl={p.intl} />
+        <div id="timeline-upload" className="scroll-mt-4">
+          <TimelineVisualizer t={p.ui} locale={lang} intl={p.intl} />
+        </div>
 
         <section className="mt-12 max-w-3xl mx-auto">
           <h2 className="text-2xl font-bold mb-6 text-center">{p.howToTitle}</h2>
@@ -124,7 +126,7 @@ export default async function LocaleHome({
           </ul>
         </section>
       </main>
-      <Footer />
+      <Footer viewer={p.ui} />
     </>
   );
 }

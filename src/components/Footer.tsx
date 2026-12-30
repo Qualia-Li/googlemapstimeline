@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { LANGUAGE_NAMES, LOCALES } from "@/lib/i18n";
+import { EN_UI, LANGUAGE_NAMES, LOCALES, type UiStrings } from "@/lib/i18n";
 
-export function Footer() {
+export function Footer({ viewer }: { viewer?: UiStrings }) {
   return (
     <footer className="container mx-auto p-4 text-center text-sm text-muted-foreground pb-6">
-      <div className="mt-2 mb-4 flex items-center justify-center gap-4">
+      <div className="mt-2 mb-4 flex flex-wrap items-center justify-center gap-4">
         <div className="flex items-center gap-2">
           <Mail className="h-4 w-4" />
           <span>Have suggestions? Contact: </span>
@@ -22,7 +22,7 @@ export function Footer() {
       </div>
 
       <nav aria-label="Languages" className="mb-4 flex flex-wrap items-center justify-center gap-3">
-        <a href="/" hrefLang="en" className="text-primary hover:underline">{LANGUAGE_NAMES.en}</a>
+        <Link href="/" hrefLang="en" className="text-primary hover:underline">{LANGUAGE_NAMES.en}</Link>
         {LOCALES.map((l) => (
           <a key={l} href={`/${l}`} hrefLang={l} className="text-primary hover:underline">
             {LANGUAGE_NAMES[l]}
@@ -31,6 +31,11 @@ export function Footer() {
       </nav>
 
       <div className="mb-6">
+        {viewer && (
+          <a href="#timeline-upload" className="mb-6 inline-block text-primary underline">
+            {viewer.uploadAria}
+          </a>
+        )}
         <div className="text-center mb-3 font-medium">Other projects:</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
           <div className="border rounded-lg p-4 bg-card hover:shadow-md transition-shadow">
@@ -40,9 +45,9 @@ export function Footer() {
               rel="noopener"
               className="text-primary hover:underline font-medium"
             >
-              AI Slide Creation
+              ChatSlide
             </a>
-            <p className="text-xs mt-1">ChatSlide turns docs into slides, videos, and podcasts</p>
+            <p className="text-xs mt-1">{(viewer ?? EN_UI).makeSlides}</p>
           </div>
           <div className="border rounded-lg p-4 bg-card hover:shadow-md transition-shadow">
             <a
@@ -63,4 +68,4 @@ export function Footer() {
       </div>
     </footer>
   );
-} 
+}

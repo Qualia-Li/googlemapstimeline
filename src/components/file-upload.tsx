@@ -3,11 +3,11 @@
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Upload, FileUp, CheckCircle } from "lucide-react";
-import { normalizeTimelineExport } from "@/lib/utils";
+import { normalizeTimelineExport, type LocationHistoryItem } from "@/lib/utils";
 import { EN_UI, type UiStrings } from "@/lib/i18n";
 
 interface FileUploadProps {
-  onFileLoaded: (data: any) => void;
+  onFileLoaded: (data: LocationHistoryItem[]) => void;
   onError: (error: string) => void;
   t?: UiStrings;
 }
@@ -32,7 +32,7 @@ export function FileUpload({ onFileLoaded, onError, t = EN_UI }: FileUploadProps
     if (!file) return;
 
     // Check if the file is a JSON file
-    if (!file.name.endsWith('.json')) {
+    if (!file.name.toLowerCase().endsWith('.json')) {
       onError(t.errJsonOnly);
       return;
     }
@@ -107,16 +107,13 @@ export function FileUpload({ onFileLoaded, onError, t = EN_UI }: FileUploadProps
   return (
     <div className="w-full max-w-2xl mx-auto mb-8">
       <div
-        className={`border-2 border-dashed rounded-lg p-8 text-center ${
+        className={`relative border-2 border-dashed rounded-lg p-8 text-center ${
           isDragging ? "border-primary bg-primary/5" : "border-gray-300"
         } ${uploadSuccess ? "bg-green-50 border-green-300" : ""}`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        <label htmlFor="location-history-upload" className="sr-only">
-          {t.uploadAria}
-        </label>
         <input
           id="location-history-upload"
           type="file"
@@ -143,21 +140,24 @@ export function FileUpload({ onFileLoaded, onError, t = EN_UI }: FileUploadProps
           </div>
         ) : (
           <div className="flex flex-col items-center">
-            <FileUp className="h-14 w-14 text-gray-400 mb-3" />
-            <p className="text-lg font-medium mb-1">{t.uploadPrompt}</p>
-            <p className="text-sm text-gray-600 mb-4">
-              {t.uploadHint}
-            </p>
-            <Button onClick={handleButtonClick} className="flex items-center gap-2">
+            <label
+              htmlFor="location-history-upload"
+              className="flex flex-col items-center cursor-pointer after:absolute after:inset-0"
+            >
+              <FileUp className="h-14 w-14 text-gray-400 mb-3" />
+              <span className="text-lg font-medium mb-1">{t.uploadPrompt}</span>
+              <span className="text-sm text-gray-600 mb-4">{t.uploadHint}</span>
+            </label>
+            <Button onClick={handleButtonClick} className="relative flex items-center gap-2">
               <Upload className="h-4 w-4" />
               {t.selectFile}
             </Button>
             <div className="mt-4 text-xs text-gray-500">
-                <a href={t.guideHref} className="font-semibold text-blue-500">{t.guideLink}</a>
+                <a href={t.guideHref} className="relative font-semibold text-blue-500">{t.guideLink}</a>
             </div>
           </div>
         )}
       </div>
     </div>
   );
-} 
+}

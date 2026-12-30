@@ -31,6 +31,7 @@ export function homeAlternates(): Record<string, string> {
 }
 
 export interface UiStrings {
+  makeSlides: string;
   uploadHeading: string;
   uploadAria: string;
   processing: string;
@@ -74,6 +75,7 @@ export interface UiStrings {
 }
 
 export const EN_UI: UiStrings = {
+  makeSlides: "Create presentation slides from a topic, PDF or Word document.",
   uploadHeading: "Upload Your Location History",
   uploadAria: "Upload your Google Maps Timeline JSON file",
   processing: "Processing your file...",
@@ -192,6 +194,7 @@ export const LOCALE_PAGES: Record<Locale, LocalePage> = {
       uploadPrompt: "위치 기록(타임라인) 파일을 올려 주세요",
       uploadHint: "구글 지도 타임라인 JSON 파일을 여기에 끌어다 놓거나 클릭해서 선택하세요",
       selectFile: "파일 선택",
+      makeSlides: "주제나 PDF, Word 문서로 발표 슬라이드를 만드세요.",
       guideLink: "구글 지도 타임라인 데이터 내보내는 방법 (영어)",
       guideHref: "/export-google-maps-timeline",
       errJsonOnly: "JSON 파일을 올려 주세요",
@@ -284,6 +287,7 @@ export const LOCALE_PAGES: Record<Locale, LocalePage> = {
       uploadPrompt: "Unggah file Riwayat Lokasi (Linimasa) Anda",
       uploadHint: "Tarik dan lepas file JSON Linimasa Google Maps di sini, atau klik untuk memilih",
       selectFile: "Pilih File",
+      makeSlides: "Buat slide presentasi dari topik, PDF, atau dokumen Word.",
       guideLink: "Cara ekspor data Linimasa Google Maps (bahasa Inggris)",
       guideHref: "/export-google-maps-timeline",
       errJsonOnly: "Silakan unggah file JSON",
@@ -376,6 +380,7 @@ export const LOCALE_PAGES: Record<Locale, LocalePage> = {
       uploadPrompt: "Tải lên tệp Lịch sử vị trí (Dòng thời gian)",
       uploadHint: "Kéo và thả tệp JSON Dòng thời gian Google Maps vào đây, hoặc bấm để chọn",
       selectFile: "Chọn tệp",
+      makeSlides: "Tạo trang trình chiếu từ chủ đề, tệp PDF hoặc tài liệu Word.",
       guideLink: "Cách xuất dữ liệu Dòng thời gian Google Maps (tiếng Anh)",
       guideHref: "/export-google-maps-timeline",
       errJsonOnly: "Vui lòng tải lên tệp JSON",
@@ -468,6 +473,7 @@ export const LOCALE_PAGES: Record<Locale, LocalePage> = {
       uploadPrompt: "ロケーション履歴（タイムライン）のファイルを読み込んでください",
       uploadHint: "GoogleマップのタイムラインJSONファイルをここにドラッグ＆ドロップするか、クリックして選択してください",
       selectFile: "ファイルを選択",
+      makeSlides: "テーマやPDF、Word文書からプレゼン用のスライドを作成します。",
       guideLink: "Googleマップ タイムラインのデータをエクスポートする方法（英語）",
       guideHref: "/export-google-maps-timeline",
       errJsonOnly: "JSON ファイルを選んでください",
